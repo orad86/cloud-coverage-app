@@ -18,5 +18,7 @@ async function get<T>(path: string, params: Record<string, string>, signal?: Abo
 export const searchPlaces = (q: string, lang: Lang, signal: AbortSignal) =>
   get<Place[]>('/api/places', { q, lang }, signal);
 
-export const loadForecast = (lat: number, lon: number, days: number, signal: AbortSignal) =>
-  get<Forecast>('/api/clouds', { lat: String(lat), lon: String(lon), days: String(days) }, signal);
+const FORECAST_DAYS = 7;
+
+export const loadForecast = (lat: number, lon: number, signal: AbortSignal) =>
+  get<Forecast>('/api/clouds', { lat: lat.toFixed(2), lon: lon.toFixed(2), days: String(FORECAST_DAYS) }, signal);

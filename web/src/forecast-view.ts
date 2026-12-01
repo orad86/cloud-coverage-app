@@ -33,7 +33,8 @@ function cover(spread: Spread): HTMLTableCellElement {
   band.style.setProperty('--max', String(spread.max));
   fill.style.setProperty('--med', String(spread.med));
   bar.append(band, fill);
-  cell.append(el('span', 'num', String(spread.med)), bar);
+  cell.title = `${spread.med}% (${spread.min}–${spread.max}%)`;
+  cell.append(bar, el('span', 'sr', `${spread.med}%`));
   return cell;
 }
 
@@ -69,7 +70,8 @@ function timeCell(time: string, isNow: boolean): HTMLTableCellElement {
 function modelCell(value: number): HTMLTableCellElement {
   const cell = el('td', 'heat');
   cell.style.setProperty('--v', String(value));
-  cell.textContent = String(value);
+  cell.title = `${value}%`;
+  cell.append(el('span', 'sr', `${value}%`));
   return cell;
 }
 

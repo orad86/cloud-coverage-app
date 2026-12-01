@@ -58,16 +58,12 @@ describe('buildForecast', () => {
 });
 
 describe('formatHeightRange', () => {
-  it('shares one unit when both ends match', () => {
-    expect(formatHeightRange(120, 540)).toBe('120–540 m');
-    expect(formatHeightRange(1200, 3400)).toBe('1.2–3.4 km');
+  it('converts metres to feet', () => {
+    expect(formatHeightRange(1960, 2190)).toBe('6,400–7,200 ft');
   });
 
-  it('keeps both units when they differ', () => {
-    expect(formatHeightRange(120, 1200)).toBe('120 m–1.2 km');
-  });
-
-  it('rounds metres to the nearest ten', () => {
-    expect(formatHeightRange(124, 546)).toBe('120–550 m');
+  it('rounds to the nearest 100 ft', () => {
+    expect(formatHeightRange(120, 540)).toBe('400–1,800 ft');
+    expect(formatHeightRange(10, 20)).toBe('0–100 ft');
   });
 });

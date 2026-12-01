@@ -114,14 +114,10 @@ export function formatDayTime(time: string): string {
   return `${formatDay(time)}, ${time.slice(11, 16)}`;
 }
 
-export function formatHeight(metres: number): string {
-  return metres < 1000 ? `${Math.round(metres / 10) * 10} m` : `${(metres / 1000).toFixed(1)} km`;
-}
+const feet = new Intl.NumberFormat('en-US');
 
-/** "120–540 m" when both ends share a unit, otherwise "120 m–1.2 km". */
-export function formatHeightRange(base: number, top: number): string {
-  const lo = formatHeight(base);
-  const hi = formatHeight(top);
-  const unit = (s: string) => s.slice(s.indexOf(' ') + 1);
-  return unit(lo) === unit(hi) ? `${lo.slice(0, lo.indexOf(' '))}–${hi}` : `${lo}–${hi}`;
+/** Metres to feet, rounded to the nearest 100 ft: "6,600–7,200 ft". */
+export function formatHeightRange(baseMetres: number, topMetres: number): string {
+  const round = (metres: number) => feet.format(Math.round((metres * 3.28084) / 100) * 100);
+  return `${round(baseMetres)}–${round(topMetres)} ft`;
 }

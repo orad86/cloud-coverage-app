@@ -57,11 +57,35 @@ Geolocation only works on `localhost` or over HTTPS.
 Responses carry CDN cache headers (15 minutes for forecasts, a day for places), and the client
 rounds coordinates to two decimals so nearby searches share a cached answer.
 
+## Usage stats
+
+A private dashboard at `/admin` shows how many forecasts are looked up: a total for the
+chosen range (7, 30 or 90 days) compared with the period before it, today so far, a daily
+chart, a weekday × hour heatmap and the top cities.
+
+- **What counts.** One `GET /api/clouds`, i.e. one forecast lookup (a search, a locate or an
+  opened link). `middleware.ts` (Vercel Routing Middleware) counts it before the CDN cache, so
+  cache hits are counted too. The write happens after the response and never fails a request.
+- **What's stored.** Only the Israel-local hour and the city from Vercel's IP geolocation, in
+  Upstash Redis: one hash per day (`stats:YYYY-MM-DD`), kept 400 days. No IPs, user agents or
+  identifiers are stored. Bots are counted separately and left out of every total.
+- **Access.** A login form with an HMAC-signed, 8-hour `HttpOnly` cookie and five login attempts
+  a minute per IP. Every admin route returns `404` unless all three `ADMIN_*` variables are set.
+
+Set-up:
+
+1. Add Upstash Redis to the Vercel project from the Marketplace. This sets `KV_REST_API_URL` and
+   `KV_REST_API_TOKEN`.
+2. Add `ADMIN_USERNAME`, `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` (at least 32 characters, e.g.
+   `openssl rand -hex 32`) as sensitive environment variables.
+3. Redeploy. Production records automatically. To try it locally, run `vercel env pull .env.local`,
+   add `STATS_RECORD=1` and run `npm run dev`. Cities show as "Unknown" off Vercel.
+
 ## Deploying
 
 Deployed on Vercel: `api/` becomes serverless functions and `vite build` produces the static
 page in `dist/`. Import the repository in Vercel and add `OPEN_METEO_API_KEY` only if you have
-a paid key.
+a paid key, plus the usage-stats variables above.
 
 Fonts are IBM Plex Sans and IBM Plex Sans Hebrew (SIL Open Font License 1.1), self-hosted in
 `web/public/fonts`.

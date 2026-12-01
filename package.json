@@ -1,6 +1,6 @@
 {
   "name": "cloud-coverage-app",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "private": true,
   "type": "module",
   "devDependencies": {
@@ -15,5 +15,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.41.1",
+    "@vercel/functions": "^3.12.0"
   }
 }

@@ -17,9 +17,8 @@ Single-page cloud cover forecast. Vite + vanilla TypeScript frontend, Vercel fun
 ## Rules that are easy to break
 
 - Every table row must carry all six models. `buildForecast` cuts the table before the first hour
-  any of the 24 cover series is null. Convective (cumulus) values don't count towards that.
+  any of the 24 cover series (6 models × 4 layers) is null.
 - "Now" is computed with `Intl` in the forecast's IANA timezone, never the viewer's, and day labels
   are formatted from wall-clock strings pinned to UTC.
 - Imports use `.ts` extensions. Use CSS logical properties so Hebrew (RTL) mirrors correctly.
-- Open-Meteo's reference level for ICON cumulus heights is undocumented; don't label it AGL or MSL.
 - Bump the patch version in `package.json` with every change.

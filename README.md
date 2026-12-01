@@ -29,9 +29,6 @@ model covers. Other models were left out because they run short (ARPEGE about 5 
   ECMWF, GFS, ICON on the first line and UKMO, JMA, GEM on the second.
 - There are no printed percentages. Hover a cell for the exact value and the model range;
   screen readers read the value too.
-- **Cumulus · ICON** is convective cloud base and top, shown in feet to the nearest 100. Only ICON provides it; Open-Meteo's
-  general `cloud_base` and `cloud_top` are empty for every model here. Open-Meteo doesn't say
-  whether the heights are above ground or sea level, so the page doesn't either.
 
 Place search uses the Open-Meteo geocoding API, limited to Israel. "Current location" is
 named with BigDataCloud's client-side reverse geocoding, falling back to coordinates.

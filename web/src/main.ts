@@ -56,7 +56,6 @@ function applyStrings() {
   if (choice?.kind === 'current') placeInput.setText(t('currentLocation'));
   $('credit').textContent = t('credit');
   $('legend').textContent = t('legend');
-  $('cumulus-note').textContent = t('cumulusNote');
 }
 
 function syncUrl() {

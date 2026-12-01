@@ -20,11 +20,7 @@ export type Layer = keyof typeof LAYER_VARIABLES;
 
 export const LAYERS = Object.keys(LAYER_VARIABLES) as Layer[];
 
-export const HOURLY_VARIABLES = [
-  ...Object.values(LAYER_VARIABLES),
-  'convective_cloud_base',
-  'convective_cloud_top',
-];
+export const HOURLY_VARIABLES = Object.values(LAYER_VARIABLES);
 
 export interface Spread {
   med: number;
@@ -39,7 +35,6 @@ export interface Hour {
   mid: Spread;
   high: Spread;
   total: Spread;
-  cumulus: { base: number; top: number } | null;
 }
 
 export interface Forecast {
@@ -90,18 +85,11 @@ export function buildForecast(raw: RawForecast): Forecast {
   const length = covered === -1 ? time.length : covered;
   if (length === 0) throw new NoCoverageError();
 
-  const base = series(raw, 'convective_cloud_base', 'icon_seamless');
-  const top = series(raw, 'convective_cloud_top', 'icon_seamless');
-
   const hours = time.slice(0, length).map((t, i): Hour => {
     const [low, mid, high, total] = layers.map(({ perModel }) =>
       spread(perModel.map((values) => values[i] as number)),
     );
-    const b = base[i];
-    const tp = top[i];
-    // ICON reports -500 (or 0) when there is no convective cloud.
-    const cumulus = b != null && tp != null && b > 0 && tp > 0 ? { base: b, top: tp } : null;
-    return { time: t, low, mid, high, total, cumulus };
+    return { time: t, low, mid, high, total };
   });
 
   return { timezone: raw.timezone, models: MODELS, through: hours[length - 1].time, hours };

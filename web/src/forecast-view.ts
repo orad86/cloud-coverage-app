@@ -1,5 +1,6 @@
 import type { Forecast, Hour, Layer, Model, Spread } from '../../lib/forecast.ts';
 import { findNowIndex } from '../../lib/time.ts';
+import { disc } from './disc.ts';
 import { formatDay, formatDayTime, formatHeightRange, t } from './i18n.ts';
 
 export type View = 'consensus' | 'models';
@@ -26,15 +27,8 @@ function el<K extends keyof HTMLElementTagNameMap>(
 
 function cover(spread: Spread): HTMLTableCellElement {
   const cell = el('td', 'cell');
-  const bar = el('span', 'bar');
-  const band = el('i', 'band');
-  const fill = el('i', 'fill');
-  band.style.setProperty('--min', String(spread.min));
-  band.style.setProperty('--max', String(spread.max));
-  fill.style.setProperty('--med', String(spread.med));
-  bar.append(band, fill);
   cell.title = `${spread.med}% (${spread.min}–${spread.max}%)`;
-  cell.append(bar, el('span', 'sr', `${spread.med}%`));
+  cell.append(disc(spread.med), el('span', 'sr', `${spread.med}%`));
   return cell;
 }
 
@@ -68,10 +62,9 @@ function timeCell(time: string, isNow: boolean): HTMLTableCellElement {
 }
 
 function modelCell(value: number): HTMLTableCellElement {
-  const cell = el('td', 'heat');
-  cell.style.setProperty('--v', String(value));
+  const cell = el('td', 'cell');
   cell.title = `${value}%`;
-  cell.append(el('span', 'sr', `${value}%`));
+  cell.append(disc(value), el('span', 'sr', `${value}%`));
   return cell;
 }
 

@@ -26,7 +26,7 @@ model covers. Other models were left out because they run short (ARPEGE about 5 
 - **Consensus view** shows the median of the six models, with a pale band for the lowest to
   highest model.
 - **By model view** shows each model's value for one layer.
-- **Cumulus · ICON** is convective cloud base and top. Only ICON provides it; Open-Meteo's
+- **Cumulus · ICON** is convective cloud base and top, shown in feet to the nearest 100. Only ICON provides it; Open-Meteo's
   general `cloud_base` and `cloud_top` are empty for every model here. Open-Meteo doesn't say
   whether the heights are above ground or sea level, so the page doesn't either.
 

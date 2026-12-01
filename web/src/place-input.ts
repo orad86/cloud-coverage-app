@@ -24,6 +24,7 @@ export function createPlaceInput({ input, list, onSelect, onEdit }: Options) {
   let status: 'idle' | 'loading' | 'empty' = 'idle';
   let active = -1;
   let timer: number | undefined;
+  let closeTimer: number | undefined;
   let request: AbortController | undefined;
 
   const rows = (): Row[] => [
@@ -84,9 +85,12 @@ export function createPlaceInput({ input, list, onSelect, onEdit }: Options) {
   }
 
   function choose(row: Row) {
+    clearTimeout(closeTimer);
     input.value = row.choice.kind === 'current' ? t('currentLocation') : row.label;
     close();
     onSelect(row.choice);
+    // Put the on-screen keyboard away so the Send button is visible.
+    if (matchMedia('(pointer: coarse)').matches) input.blur();
   }
 
   async function search(query: string) {
@@ -123,14 +127,20 @@ export function createPlaceInput({ input, list, onSelect, onEdit }: Options) {
   });
 
   input.addEventListener('focus', () => {
+    clearTimeout(closeTimer);
     input.select();
     open();
   });
 
-  input.addEventListener('blur', () => close());
+  // Touch screens blur the input as soon as a finger lands on an option. Closing
+  // straight away would remove the option before the tap completes.
+  input.addEventListener('blur', () => {
+    closeTimer = window.setTimeout(close, 250);
+  });
 
-  // Keep focus in the input while an option is pressed.
+  // Keep focus in the input while an option is pressed with a mouse.
   list.addEventListener('pointerdown', (event) => event.preventDefault());
+  list.addEventListener('mousedown', (event) => event.preventDefault());
 
   input.addEventListener('keydown', (event) => {
     const count = rows().length;

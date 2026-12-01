@@ -449,11 +449,6 @@ h2 {
 
 /* Cells */
 
-.grid thead th:last-child,
-.grid td.cumulus {
-  inline-size: 4.75rem;
-}
-
 .cell {
   padding: 0 6px;
   vertical-align: middle;
@@ -495,16 +490,6 @@ h2 {
 
 .disc-fill {
   fill: var(--cloud);
-}
-
-td.cumulus {
-  direction: ltr;
-  unicode-bidi: isolate;
-  font-size: 0.75rem;
-  line-height: 1.25;
-  color: var(--muted);
-  text-align: center;
-  overflow-wrap: anywhere;
 }
 
 /* Notes */

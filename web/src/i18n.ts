@@ -23,11 +23,9 @@ const strings = {
     mid: 'Mid',
     high: 'High',
     total: 'Total',
-    cumulus: 'Cumulus · ICON',
     now: 'Now',
     through: 'Forecast through',
     legend: 'Each disc is the sky: the dark wedge is cloud cover, and a full disc is overcast. The large disc is the median of 6 models. The small discs under it are the models themselves, in this order: ECMWF, GFS, ICON, then UKMO, JMA, GEM.',
-    cumulusNote: 'Cumulus heights come from ICON alone and are shown only when it forecasts convective cloud.',
     credit: 'Weather data by',
     coordinates: 'Coordinates',
     languageSwitch: 'Language',
@@ -52,11 +50,9 @@ const strings = {
     mid: 'בינוני',
     high: 'גבוה',
     total: 'סה״כ',
-    cumulus: 'קומולוס · ICON',
     now: 'עכשיו',
     through: 'התחזית עד',
     legend: 'כל עיגול הוא השמיים: הגזרה הכהה היא כיסוי העננים, ועיגול מלא פירושו שמיים מעוננים לגמרי. העיגול הגדול הוא חציון של 6 מודלים. העיגולים הקטנים מתחתיו הם המודלים עצמם, לפי הסדר: ECMWF, GFS, ICON ואז UKMO, JMA, GEM.',
-    cumulusNote: 'גבהי הקומולוס מבוססים על ICON בלבד ומוצגים רק כשהמודל צופה ענני הסעה.',
     credit: 'נתוני מזג אוויר מאת',
     coordinates: 'קואורדינטות',
     languageSwitch: 'שפה',
@@ -96,12 +92,4 @@ export function formatDay(time: string): string {
 
 export function formatDayTime(time: string): string {
   return `${formatDay(time)}, ${time.slice(11, 16)}`;
-}
-
-const feet = new Intl.NumberFormat('en-US');
-
-/** Metres to feet, rounded to the nearest 100 ft: "6,600–7,200 ft". */
-export function formatHeightRange(baseMetres: number, topMetres: number): string {
-  const round = (metres: number) => feet.format(Math.round((metres * 3.28084) / 100) * 100);
-  return `${round(baseMetres)}–${round(topMetres)} ft`;
 }

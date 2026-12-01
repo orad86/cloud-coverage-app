@@ -1,7 +1,7 @@
-import type { Forecast, Hour, Model, Spread } from '../../lib/forecast.ts';
+import type { Forecast, Model, Spread } from '../../lib/forecast.ts';
 import { findNowIndex } from '../../lib/time.ts';
 import { disc } from './disc.ts';
-import { formatDay, formatDayTime, formatHeightRange, t } from './i18n.ts';
+import { formatDay, formatDayTime, t } from './i18n.ts';
 
 const MODEL_LABELS: Record<Model, string> = {
   ecmwf_ifs: 'ECMWF',
@@ -35,17 +35,6 @@ function cover(spread: Spread, models: readonly Model[]): HTMLTableCellElement {
   return cell;
 }
 
-function cumulusCell(hour: Hour): HTMLTableCellElement {
-  const cell = el('td', 'cell cumulus');
-  if (!hour.cumulus) {
-    cell.append(el('span', 'none', '—'));
-  } else {
-    const [first, second] = formatHeightRange(hour.cumulus.base, hour.cumulus.top).split('–');
-    cell.append(`${first}–`, document.createElement('wbr'), second);
-  }
-  return cell;
-}
-
 function headerRow(labels: string[]): HTMLTableRowElement {
   const row = el('tr');
   labels.forEach((label, i) => {
@@ -69,7 +58,7 @@ export function renderTable(
   forecast: Forecast,
   instant: Date,
 ): void {
-  const columns = 6;
+  const columns = 5;
   const nowIndex = findNowIndex(
     forecast.hours.map((h) => h.time),
     instant,
@@ -78,7 +67,7 @@ export function renderTable(
 
   const table = el('table', 'grid');
   const head = el('thead');
-  head.append(headerRow([t('time'), t('low'), t('mid'), t('high'), t('total'), t('cumulus')]));
+  head.append(headerRow([t('time'), t('low'), t('mid'), t('high'), t('total')]));
 
   const body = el('tbody');
   let day = '';
@@ -105,7 +94,6 @@ export function renderTable(
       cover(hour.mid, models),
       cover(hour.high, models),
       cover(hour.total, models),
-      cumulusCell(hour),
     );
     body.append(row);
   });

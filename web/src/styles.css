@@ -63,7 +63,6 @@
   --accent-ink: #ffffff;
   --cloud: #3b4756;
   --track: color-mix(in oklab, var(--ink) 8%, transparent);
-  --band: color-mix(in oklab, var(--ink) 22%, transparent);
   --radius: 8px;
   --head: 40px;
 
@@ -537,30 +536,19 @@ h2 {
   white-space: nowrap;
 }
 
-.bar {
-  position: relative;
+.disc {
   display: block;
-  block-size: 12px;
-  overflow: hidden;
-  background: var(--track);
-  border-radius: 3px;
+  inline-size: 34px;
+  block-size: 34px;
+  margin-inline: auto;
 }
 
-.bar i {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
+.disc-track {
+  fill: var(--track);
 }
 
-.band {
-  inset-inline-start: calc(var(--min) * 1%);
-  inline-size: calc((var(--max) - var(--min)) * 1% + 2px);
-  background: var(--band);
-}
-
-.fill {
-  inline-size: calc(var(--med) * 1%);
-  background: var(--cloud);
+.disc-fill {
+  fill: var(--cloud);
 }
 
 td.cumulus {
@@ -575,29 +563,8 @@ td.cumulus {
 
 /* By model */
 
-.heat {
-  position: relative;
-  padding: 0;
-  background: linear-gradient(
-    to top,
-    color-mix(in oklab, var(--cloud) 70%, transparent) calc(var(--v) * 1%),
-    var(--track) 0
-  );
-  border-inline-start: 2px solid var(--paper);
-}
-
 .grid-models th.time {
   inline-size: 4rem;
-}
-
-.grid tr.now td.heat {
-  background:
-    linear-gradient(
-      to top,
-      color-mix(in oklab, var(--cloud) 70%, transparent) calc(var(--v) * 1%),
-      transparent 0
-    ),
-    color-mix(in oklab, var(--accent) 11%, var(--track));
 }
 
 /* Notes */

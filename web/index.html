@@ -40,21 +40,12 @@
           </div>
         </div>
 
-        <fieldset class="field">
-          <legend data-i18n="range">Forecast range</legend>
-          <div class="segmented">
-            <label><input type="radio" name="days" value="1" /><span data-i18n="day1">1 day</span></label>
-            <label><input type="radio" name="days" value="3" checked /><span data-i18n="day3">3 days</span></label>
-            <label><input type="radio" name="days" value="7" /><span data-i18n="day7">7 days</span></label>
-          </div>
-        </fieldset>
-
         <button type="submit" id="send" data-i18n="send">Send</button>
         <p id="notice" class="notice" role="status"></p>
       </form>
 
       <section id="summary" class="summary" hidden>
-        <p><strong id="summary-place" dir="auto"></strong><span id="summary-range"></span></p>
+        <p><strong id="summary-place" dir="auto"></strong></p>
         <button type="button" id="change" data-i18n="change">Change</button>
       </section>
 

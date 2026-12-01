@@ -19,10 +19,7 @@ const results = $('results');
 const tableHost = $('table');
 const layers = $('layers');
 
-const DAY_KEYS: Record<number, StringKey> = { 1: 'day1', 3: 'day3', 7: 'day7' };
-
 let choice: Choice | null = { kind: 'current' };
-let days = 3;
 let view: View = 'consensus';
 let layer: Layer = 'total';
 let forecast: Forecast | null = null;
@@ -48,10 +45,6 @@ function showNotice(message: string) {
   notice.textContent = message;
 }
 
-function checked(name: string): string {
-  return document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!.value;
-}
-
 function setChecked(name: string, value: string) {
   const radio = document.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`);
   if (radio) radio.checked = true;
@@ -70,7 +63,6 @@ function applyStrings() {
   });
   if (choice?.kind === 'current') placeInput.setText(t('currentLocation'));
   $('credit').textContent = t('credit');
-  $('summary-range').textContent = ` · ${t(DAY_KEYS[days])}`;
   $('cumulus-note').textContent = t('cumulusNote');
 }
 
@@ -81,7 +73,6 @@ function syncUrl() {
     params.set('lat', lat.toFixed(2));
     params.set('lon', lon.toFixed(2));
     params.set('name', placeName);
-    params.set('days', String(days));
     params.set('view', view);
   }
   history.replaceState(null, '', `?${params}`);
@@ -119,7 +110,6 @@ async function submit() {
   const request = (pending = new AbortController());
   showNotice('');
   setBusy(true);
-  days = Number(checked('days'));
 
   try {
     let name: string;
@@ -130,12 +120,12 @@ async function submit() {
       lon = position.lon;
       [name, data] = await Promise.all([
         nameOf(position, lang),
-        loadForecast(lat, lon, days, request.signal),
+        loadForecast(lat, lon, request.signal),
       ]);
     } else {
       ({ lat, lon } = choice.place);
       name = choice.place.name;
-      data = await loadForecast(lat, lon, days, request.signal);
+      data = await loadForecast(lat, lon, request.signal);
     }
     if (request.signal.aborted) return;
 
@@ -147,7 +137,6 @@ async function submit() {
     results.classList.remove('enter');
     void results.offsetWidth;
     results.classList.add('enter');
-    $('summary-range').textContent = ` · ${t(DAY_KEYS[days])}`;
     renderResults(true);
     syncUrl();
   } catch (error) {
@@ -210,11 +199,6 @@ function boot() {
 
   const startLat = Number(params.get('lat'));
   const startLon = Number(params.get('lon'));
-  const startDays = Number(params.get('days'));
-  if (DAY_KEYS[startDays]) {
-    days = startDays;
-    setChecked('days', String(days));
-  }
   if (params.get('view') === 'models') {
     view = 'models';
     setChecked('view', 'models');

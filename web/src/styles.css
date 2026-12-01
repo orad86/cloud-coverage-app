@@ -304,10 +304,6 @@ input[type='text']::placeholder {
   font-size: 0.875rem;
 }
 
-form .segmented {
-  inline-size: 100%;
-}
-
 .notice {
   min-block-size: 0;
   margin: 0;
@@ -356,10 +352,6 @@ button[type='submit']:disabled {
 
 .summary strong {
   font-weight: 600;
-}
-
-#summary-range {
-  color: var(--muted);
 }
 
 #change {
@@ -592,14 +584,6 @@ td.cumulus {
   form {
     grid-template-columns: 1fr auto;
     align-items: end;
-  }
-
-  form .field:first-child {
-    grid-column: 1 / -1;
-  }
-
-  form .segmented {
-    inline-size: auto;
   }
 
   .notice {

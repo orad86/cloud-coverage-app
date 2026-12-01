@@ -1,8 +1,8 @@
 # Cloud Coverage
 
 Hourly low, mid, high and total cloud cover for a place in Israel, combined from six
-weather models. Choose a place (or your current position), pick 1, 3 or 7 days, and read
-the forecast as a table with the current hour marked. The page works in English and Hebrew
+weather models. Choose a place (or your current position) and read the seven-day
+forecast as a table with the current hour marked. The page works in English and Hebrew
 (right-to-left) and follows the system light or dark theme.
 
 ## Data
@@ -53,7 +53,7 @@ Geolocation only works on `localhost` or over HTTPS.
 ## API
 
 - `GET /api/places?q=<text>&lang=en|he` returns `[{ id, name, region, lat, lon }]`.
-- `GET /api/clouds?lat=&lon=&days=1|3|7` returns the hourly summary. Bad input gets a `400`,
+- `GET /api/clouds?lat=&lon=&days=1|3|7` (the page always asks for 7) returns the hourly summary. Bad input gets a `400`,
   an Open-Meteo failure a `502`.
 
 Responses carry CDN cache headers (15 minutes for forecasts, a day for places), and the client

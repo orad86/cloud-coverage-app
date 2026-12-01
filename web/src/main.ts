@@ -71,7 +71,6 @@ function applyStrings() {
   if (choice?.kind === 'current') placeInput.setText(t('currentLocation'));
   $('credit').textContent = t('credit');
   $('summary-range').textContent = ` · ${t(DAY_KEYS[days])}`;
-  $('legend').textContent = t('legend');
   $('cumulus-note').textContent = t('cumulusNote');
 }
 
@@ -96,7 +95,7 @@ function renderResults(scroll: boolean) {
   $('result-zone').textContent = forecast.timezone.replace('_', ' ');
   $('summary-place').textContent = placeName;
   $('through').textContent = throughText(forecast);
-  $('legend').hidden = view !== 'consensus';
+  $('legend').textContent = t(view === 'consensus' ? 'legend' : 'legendModels');
   $('cumulus-note').hidden = view !== 'consensus';
   layers.hidden = view !== 'models';
   renderTable(tableHost, forecast, view, layer, now);

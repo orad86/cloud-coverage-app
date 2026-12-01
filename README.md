@@ -23,9 +23,10 @@ Models publish different lengths of forecast, so the table ends at the last hour
 model covers. Other models were left out because they run short (ARPEGE about 5 days, CMA
 3 days), have no data for the region (BOM), or only repeat ECMWF (KNMI, DMI, MET Norway).
 
-- **Consensus view** shows the median of the six models, with a pale band for the lowest to
-  highest model.
-- **By model view** shows each model's value for one layer.
+- **Consensus view** draws cloud cover as a bar from 0 to 100%: the median of the six models,
+  with a pale band for the lowest to highest model.
+- **By model view** fills each model's cell to its cloud cover for one layer.
+- There are no printed percentages. Hover a cell for the exact value; screen readers read it too.
 - **Cumulus · ICON** is convective cloud base and top, shown in feet to the nearest 100. Only ICON provides it; Open-Meteo's
   general `cloud_base` and `cloud_top` are empty for every model here. Open-Meteo doesn't say
   whether the heights are above ground or sea level, so the page doesn't either.

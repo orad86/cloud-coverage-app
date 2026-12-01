@@ -528,29 +528,28 @@ h2 {
   vertical-align: middle;
 }
 
-.num {
-  display: block;
-  margin-block-end: 5px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1;
-  text-align: center;
+.sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .bar {
   position: relative;
   display: block;
-  block-size: 4px;
+  block-size: 12px;
   overflow: hidden;
   background: var(--track);
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 .bar i {
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
-  border-radius: 2px;
 }
 
 .band {
@@ -577,10 +576,13 @@ td.cumulus {
 /* By model */
 
 .heat {
+  position: relative;
   padding: 0;
-  font-size: 0.875rem;
-  text-align: center;
-  background: color-mix(in oklab, var(--cloud) calc(var(--v) * 0.5%), transparent);
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--cloud) 70%, transparent) calc(var(--v) * 1%),
+    var(--track) 0
+  );
   border-inline-start: 2px solid var(--paper);
 }
 
@@ -589,7 +591,13 @@ td.cumulus {
 }
 
 .grid tr.now td.heat {
-  box-shadow: inset 0 0 0 100px color-mix(in oklab, var(--accent) 8%, transparent);
+  background:
+    linear-gradient(
+      to top,
+      color-mix(in oklab, var(--cloud) 70%, transparent) calc(var(--v) * 1%),
+      transparent 0
+    ),
+    color-mix(in oklab, var(--accent) 11%, var(--track));
 }
 
 /* Notes */

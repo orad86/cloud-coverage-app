@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Hourly low, mid and high cloud cover from six weather models." />
+    <title>Cloud cover</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <h1 data-i18n="title">Cloud cover</h1>
+      <div class="lang" role="group" data-i18n-aria="languageSwitch">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="he" aria-pressed="false" lang="he">עב</button>
+      </div>
+    </header>
+
+    <main>
+      <form id="search" novalidate>
+        <div class="field">
+          <label for="place" data-i18n="location">Location</label>
+          <div class="combo">
+            <input
+              id="place"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="place-list"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="search"
+              dir="auto"
+              data-i18n-placeholder="placeholder"
+            />
+            <ul id="place-list" role="listbox" hidden></ul>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend data-i18n="range">Forecast range</legend>
+          <div class="segmented">
+            <label><input type="radio" name="days" value="1" /><span data-i18n="day1">1 day</span></label>
+            <label><input type="radio" name="days" value="3" checked /><span data-i18n="day3">3 days</span></label>
+            <label><input type="radio" name="days" value="7" /><span data-i18n="day7">7 days</span></label>
+          </div>
+        </fieldset>
+
+        <button type="submit" id="send" data-i18n="send">Send</button>
+        <p id="notice" class="notice" role="status"></p>
+      </form>
+
+      <section id="summary" class="summary" hidden>
+        <p><strong id="summary-place" dir="auto"></strong><span id="summary-range"></span></p>
+        <button type="button" id="change" data-i18n="change">Change</button>
+      </section>
+
+      <section id="results" class="results" hidden>
+        <div class="results-head">
+          <h2 id="result-place" dir="auto"></h2>
+          <p id="result-zone" class="muted"></p>
+        </div>
+
+        <div class="toolbar">
+          <div class="segmented compact" role="radiogroup" data-i18n-aria="view">
+            <label><input type="radio" name="view" value="consensus" checked /><span data-i18n="consensus">Consensus</span></label>
+            <label><input type="radio" name="view" value="models" /><span data-i18n="byModel">By model</span></label>
+          </div>
+          <div id="layers" class="segmented compact" role="radiogroup" data-i18n-aria="layer" hidden>
+            <label><input type="radio" name="layer" value="low" /><span data-i18n="low">Low</span></label>
+            <label><input type="radio" name="layer" value="mid" /><span data-i18n="mid">Mid</span></label>
+            <label><input type="radio" name="layer" value="high" /><span data-i18n="high">High</span></label>
+            <label><input type="radio" name="layer" value="total" checked /><span data-i18n="total">Total</span></label>
+          </div>
+        </div>
+
+        <div id="table"></div>
+
+        <div class="notes muted">
+          <p id="legend"></p>
+          <p id="cumulus-note"></p>
+          <p id="through"></p>
+          <p><span id="credit"></span> <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

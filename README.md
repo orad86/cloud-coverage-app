@@ -23,9 +23,10 @@ Models publish different lengths of forecast, so the table ends at the last hour
 model covers. Other models were left out because they run short (ARPEGE about 5 days, CMA
 3 days), have no data for the region (BOM), or only repeat ECMWF (KNMI, DMI, MET Norway).
 
-- **Consensus view** draws cloud cover as a sky disc: a dark wedge sweeps clockwise from
-  12 o'clock and a full disc is overcast. The wedge is the median of the six models.
-- **By model view** draws one disc per model for one layer.
+- Each Low, Mid, High and Total cell shows cloud cover as a sky disc: a dark wedge sweeps
+  clockwise from 12 o'clock and a full disc is overcast. The large disc is the median of the
+  six models. The six small discs under it are the models themselves, in a fixed order:
+  ECMWF, GFS, ICON on the first line and UKMO, JMA, GEM on the second.
 - There are no printed percentages. Hover a cell for the exact value and the model range;
   screen readers read the value too.
 - **Cumulus · ICON** is convective cloud base and top, shown in feet to the nearest 100. Only ICON provides it; Open-Meteo's

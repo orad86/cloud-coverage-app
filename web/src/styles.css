@@ -253,56 +253,6 @@ input[type='text']::placeholder {
   color: var(--muted);
 }
 
-/* Segmented radios */
-
-.segmented {
-  display: inline-flex;
-  max-inline-size: 100%;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.segmented label {
-  position: relative;
-  display: grid;
-  flex: 1 1 0;
-  place-items: center;
-  min-block-size: 44px;
-  padding-inline: 16px;
-  font-size: 0.9375rem;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.segmented label + label {
-  border-inline-start: 1px solid var(--line);
-}
-
-.segmented input {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.segmented label:has(input:checked) {
-  color: var(--paper);
-  background: var(--ink);
-}
-
-.segmented label:has(input:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-
-.segmented.compact label {
-  min-block-size: 36px;
-  padding-inline: 12px;
-  font-size: 0.875rem;
-}
 
 .notice {
   min-block-size: 0;
@@ -410,13 +360,6 @@ h2 {
   font-size: 0.8125rem;
 }
 
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-block: 16px 12px;
-}
-
 /* Table */
 
 .grid {
@@ -460,6 +403,7 @@ h2 {
 
 .grid tbody tr:not(.day) > * {
   block-size: 44px;
+  padding-block: 8px;
   border-block-end: 1px solid var(--line);
 }
 
@@ -503,14 +447,10 @@ h2 {
   text-transform: uppercase;
 }
 
-/* Consensus */
+/* Cells */
 
-.grid-consensus th.time {
-  inline-size: 4.25rem;
-}
-
-.grid-consensus th.col:last-child,
-.grid-consensus td.cumulus {
+.grid thead th:last-child,
+.grid td.cumulus {
   inline-size: 4.75rem;
 }
 
@@ -535,6 +475,20 @@ h2 {
   margin-inline: auto;
 }
 
+.models {
+  display: grid;
+  grid-template-columns: repeat(3, 13px);
+  gap: 2px;
+  justify-content: center;
+  margin-block-start: 6px;
+}
+
+.models .disc {
+  inline-size: 13px;
+  block-size: 13px;
+  margin: 0;
+}
+
 .disc-track {
   fill: var(--track);
 }
@@ -551,12 +505,6 @@ td.cumulus {
   color: var(--muted);
   text-align: center;
   overflow-wrap: anywhere;
-}
-
-/* By model */
-
-.grid-models th.time {
-  inline-size: 4rem;
 }
 
 /* Notes */

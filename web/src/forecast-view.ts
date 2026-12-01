@@ -1,9 +1,7 @@
-import type { Forecast, Hour, Layer, Model, Spread } from '../../lib/forecast.ts';
+import type { Forecast, Hour, Model, Spread } from '../../lib/forecast.ts';
 import { findNowIndex } from '../../lib/time.ts';
 import { disc } from './disc.ts';
 import { formatDay, formatDayTime, formatHeightRange, t } from './i18n.ts';
-
-export type View = 'consensus' | 'models';
 
 const MODEL_LABELS: Record<Model, string> = {
   ecmwf_ifs: 'ECMWF',
@@ -25,10 +23,15 @@ function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
-function cover(spread: Spread): HTMLTableCellElement {
+function cover(spread: Spread, models: readonly Model[]): HTMLTableCellElement {
   const cell = el('td', 'cell');
-  cell.title = `${spread.med}% (${spread.min}–${spread.max}%)`;
-  cell.append(disc(spread.med), el('span', 'sr', `${spread.med}%`));
+  const perModel = models.map((model, i) => `${MODEL_LABELS[model]} ${spread.byModel[i]}%`);
+  cell.title = `${spread.med}% (${spread.min}–${spread.max}%)\n${perModel.join(', ')}`;
+
+  const small = el('span', 'models');
+  spread.byModel.forEach((value) => small.append(disc(value)));
+
+  cell.append(disc(spread.med), small, el('span', 'sr', `${spread.med}%, ${perModel.join(', ')}`));
   return cell;
 }
 
@@ -61,37 +64,21 @@ function timeCell(time: string, isNow: boolean): HTMLTableCellElement {
   return cell;
 }
 
-function modelCell(value: number): HTMLTableCellElement {
-  const cell = el('td', 'cell');
-  cell.title = `${value}%`;
-  cell.append(disc(value), el('span', 'sr', `${value}%`));
-  return cell;
-}
-
 export function renderTable(
   container: HTMLElement,
   forecast: Forecast,
-  view: View,
-  layer: Layer,
   instant: Date,
 ): void {
-  const byModel = view === 'models';
-  const columns = byModel ? 1 + forecast.models.length : 6;
+  const columns = 6;
   const nowIndex = findNowIndex(
     forecast.hours.map((h) => h.time),
     instant,
     forecast.timezone,
   );
 
-  const table = el('table', byModel ? 'grid grid-models' : 'grid grid-consensus');
+  const table = el('table', 'grid');
   const head = el('thead');
-  head.append(
-    headerRow(
-      byModel
-        ? [t('time'), ...forecast.models.map((m) => MODEL_LABELS[m])]
-        : [t('time'), t('low'), t('mid'), t('high'), t('total'), t('cumulus')],
-    ),
-  );
+  head.append(headerRow([t('time'), t('low'), t('mid'), t('high'), t('total'), t('cumulus')]));
 
   const body = el('tbody');
   let day = '';
@@ -112,11 +99,14 @@ export function renderTable(
       row.setAttribute('aria-current', 'time');
     }
     row.append(timeCell(hour.time, i === nowIndex));
-    if (byModel) {
-      row.append(...hour[layer].byModel.map(modelCell));
-    } else {
-      row.append(cover(hour.low), cover(hour.mid), cover(hour.high), cover(hour.total), cumulusCell(hour));
-    }
+    const { models } = forecast;
+    row.append(
+      cover(hour.low, models),
+      cover(hour.mid, models),
+      cover(hour.high, models),
+      cover(hour.total, models),
+      cumulusCell(hour),
+    );
     body.append(row);
   });
 

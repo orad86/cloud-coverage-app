@@ -1,9 +1,9 @@
 import './styles.css';
 
-import type { Forecast, Layer } from '../../lib/forecast.ts';
+import type { Forecast } from '../../lib/forecast.ts';
 import { localHour } from '../../lib/time.ts';
 import { loadForecast } from './api.ts';
-import { renderTable, scrollToNow, throughText, type View } from './forecast-view.ts';
+import { renderTable, scrollToNow, throughText } from './forecast-view.ts';
 import { detectLang, lang, setLang, t, type Lang, type StringKey } from './i18n.ts';
 import { currentPosition, LocateError, nameOf } from './locate.ts';
 import { createPlaceInput, type Choice } from './place-input.ts';
@@ -17,11 +17,8 @@ const notice = $('notice');
 const summary = $('summary');
 const results = $('results');
 const tableHost = $('table');
-const layers = $('layers');
 
 let choice: Choice | null = { kind: 'current' };
-let view: View = 'consensus';
-let layer: Layer = 'total';
 let forecast: Forecast | null = null;
 let lat = 0;
 let lon = 0;
@@ -45,11 +42,6 @@ function showNotice(message: string) {
   notice.textContent = message;
 }
 
-function setChecked(name: string, value: string) {
-  const radio = document.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`);
-  if (radio) radio.checked = true;
-}
-
 function applyStrings() {
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((node) => {
     node.textContent = t(node.dataset.i18n as StringKey);
@@ -63,6 +55,7 @@ function applyStrings() {
   });
   if (choice?.kind === 'current') placeInput.setText(t('currentLocation'));
   $('credit').textContent = t('credit');
+  $('legend').textContent = t('legend');
   $('cumulus-note').textContent = t('cumulusNote');
 }
 
@@ -73,7 +66,6 @@ function syncUrl() {
     params.set('lat', lat.toFixed(2));
     params.set('lon', lon.toFixed(2));
     params.set('name', placeName);
-    params.set('view', view);
   }
   history.replaceState(null, '', `?${params}`);
 }
@@ -86,10 +78,7 @@ function renderResults(scroll: boolean) {
   $('result-zone').textContent = forecast.timezone.replace('_', ' ');
   $('summary-place').textContent = placeName;
   $('through').textContent = throughText(forecast);
-  $('legend').textContent = t(view === 'consensus' ? 'legend' : 'legendModels');
-  $('cumulus-note').hidden = view !== 'consensus';
-  layers.hidden = view !== 'models';
-  renderTable(tableHost, forecast, view, layer, now);
+  renderTable(tableHost, forecast, now);
   if (scroll) requestAnimationFrame(() => scrollToNow(tableHost));
 }
 
@@ -163,21 +152,6 @@ $('change').addEventListener('click', () => {
   placeInput.focus();
 });
 
-document.querySelectorAll<HTMLInputElement>('input[name="view"]').forEach((radio) =>
-  radio.addEventListener('change', () => {
-    view = radio.value as View;
-    renderResults(true);
-    syncUrl();
-  }),
-);
-
-document.querySelectorAll<HTMLInputElement>('input[name="layer"]').forEach((radio) =>
-  radio.addEventListener('change', () => {
-    layer = radio.value as Layer;
-    renderResults(false);
-  }),
-);
-
 document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((button) =>
   button.addEventListener('click', () => {
     setLang(button.dataset.lang as Lang);
@@ -199,11 +173,6 @@ function boot() {
 
   const startLat = Number(params.get('lat'));
   const startLon = Number(params.get('lon'));
-  if (params.get('view') === 'models') {
-    view = 'models';
-    setChecked('view', 'models');
-  }
-
   const startName = params.get('name');
   const shared = params.has('lat') && params.has('lon') && Number.isFinite(startLat) && Number.isFinite(startLon);
   if (shared && startName) {

@@ -102,8 +102,11 @@ export function renderTable(
   container.replaceChildren(table);
 }
 
-export function scrollToNow(container: HTMLElement): void {
-  container.querySelector('tr.now')?.scrollIntoView({ block: 'center' });
+export function scrollToNow(container: HTMLElement, smooth = false): void {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  container
+    .querySelector('tr.now')
+    ?.scrollIntoView({ block: 'center', behavior: smooth && !reduced ? 'smooth' : 'auto' });
 }
 
 export function throughText(forecast: Forecast): string {

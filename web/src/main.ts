@@ -5,6 +5,7 @@ import { localHour } from '../../lib/time.ts';
 import { loadForecast } from './api.ts';
 import { renderTable, scrollToNow, throughText } from './forecast-view.ts';
 import { detectLang, lang, setLang, t, type Lang, type StringKey } from './i18n.ts';
+import { disc } from './disc.ts';
 import { currentPosition, LocateError, nameOf } from './locate.ts';
 import { createPlaceInput, type Choice } from './place-input.ts';
 
@@ -14,9 +15,10 @@ const form = $<HTMLFormElement>('search');
 const input = $<HTMLInputElement>('place');
 const send = $<HTMLButtonElement>('send');
 const notice = $('notice');
-const summary = $('summary');
 const results = $('results');
 const tableHost = $('table');
+const jump = $<HTMLButtonElement>('jump');
+const loading = $('loading');
 
 let choice: Choice | null = { kind: 'current' };
 let forecast: Forecast | null = null;
@@ -56,6 +58,7 @@ function applyStrings() {
   if (choice?.kind === 'current') placeInput.setText(t('currentLocation'));
   $('credit').textContent = t('credit');
   $('legend').textContent = t('legend');
+  jump.textContent = t('jumpNow');
 }
 
 function syncUrl() {
@@ -74,14 +77,32 @@ function renderResults(scroll: boolean) {
   const now = new Date();
   renderedHour = localHour(now, forecast.timezone);
   $('result-place').textContent = placeName;
-  $('result-zone').textContent = forecast.timezone.replace('_', ' ');
-  $('summary-place').textContent = placeName;
-  $('through').textContent = throughText(forecast);
+  $('result-meta').textContent = `${forecast.timezone.replace('_', ' ')} · ${throughText(forecast)}`;
   renderTable(tableHost, forecast, now);
+  watchNow();
   if (scroll) requestAnimationFrame(() => scrollToNow(tableHost));
 }
 
+let nowObserver: IntersectionObserver | undefined;
+
+/** Offers a way back to the current hour whenever its row is scrolled out of view. */
+function watchNow() {
+  nowObserver?.disconnect();
+  jump.hidden = true;
+  const row = tableHost.querySelector('tr.now');
+  if (!row) return;
+  nowObserver = new IntersectionObserver(
+    ([entry]) => {
+      jump.hidden = entry.isIntersecting;
+      jump.dataset.direction = entry.boundingClientRect.top < 0 ? 'up' : 'down';
+    },
+    { rootMargin: '-96px 0px 0px 0px' },
+  );
+  nowObserver.observe(row);
+}
+
 function setBusy(busy: boolean) {
+  loading.hidden = !busy;
   send.disabled = busy;
   send.textContent = busy ? t('sending') : t('send');
   form.setAttribute('aria-busy', String(busy));
@@ -120,7 +141,6 @@ async function submit() {
     forecast = data;
     placeName = name;
     form.hidden = true;
-    summary.hidden = false;
     results.hidden = false;
     results.classList.remove('enter');
     void results.offsetWidth;
@@ -145,9 +165,10 @@ form.addEventListener('submit', (event) => {
   void submit();
 });
 
+jump.addEventListener('click', () => scrollToNow(tableHost, true));
+
 $('change').addEventListener('click', () => {
   form.hidden = false;
-  summary.hidden = true;
   placeInput.focus();
 });
 
@@ -182,5 +203,8 @@ function boot() {
   applyStrings();
   if (shared && startName) void submit();
 }
+
+$('mark').replaceChildren(disc(62));
+$('key-discs').replaceChildren(...[0, 25, 50, 75, 100].map(disc));
 
 boot();

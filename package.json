@@ -1,6 +1,6 @@
 {
   "name": "cloud-coverage-app",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "Hourly low, mid, high and total cloud cover for places in Israel, combined from six weather models.",
   "private": true,
   "license": "MIT",

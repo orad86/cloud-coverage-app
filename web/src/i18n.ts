@@ -4,7 +4,7 @@ export type Lang = 'en' | 'he';
 
 const strings = {
   en: {
-    title: 'Cloud cover',
+    title: 'Cloud Coverage',
     location: 'Location',
     placeholder: 'Search a town or city',
     currentLocation: 'Current location',

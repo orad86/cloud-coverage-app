@@ -5,3 +5,7 @@ dist/
 !.env.example
 .DS_Store
 *.log
+
+# agent guidance, kept local (contributor rules live in CONTRIBUTING.md)
+/CLAUDE.md
+.claude/

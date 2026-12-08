@@ -1,0 +1,42 @@
+name: Bug report
+description: Something in the app or the tooling does not work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Don't paste your exact location.** A town name or coordinates to two decimals is enough."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A link copied from the address bar after the forecast loads reproduces the place and language.
+      placeholder: "1. Open ...\n2. Search for ...\n3. See ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options: [Forecast page, Place search or current location, Usage dashboard (/admin), Dev server or tooling]
+    validations:
+      required: true
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Page language
+      options: [English, Hebrew, Not relevant]
+  - type: input
+    id: env
+    attributes:
+      label: Browser and device
+      placeholder: Safari 19 on iPhone 16
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or console output

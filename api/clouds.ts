@@ -11,7 +11,8 @@ export async function GET(request: Request): Promise<Response> {
   try {
     const raw = await fetchForecast(params.lat, params.lon, params.days);
     return json(buildForecast(raw), 200, CACHE);
-  } catch {
+  } catch (err) {
+    console.error(JSON.stringify({ event: 'clouds.upstream_failed', error: String(err) }));
     return json({ error: 'Forecast is unavailable right now' }, 502);
   }
 }

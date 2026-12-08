@@ -24,7 +24,9 @@ export async function POST(request: Request): Promise<Response> {
   const cfg = adminConfig();
   if (!cfg) return notFound();
 
-  const ip = ipAddress(request) ?? request.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'unknown';
+  // Only Vercel's verified client IP: a client-supplied x-forwarded-for could be rotated to dodge
+  // the rate limit.
+  const ip = ipAddress(request) ?? 'unknown';
   const log = (outcome: string) => console.info(JSON.stringify({ event: 'admin.login', outcome, ip: maskIp(ip) }));
 
   if (!(await loginAllowed(getRedis(), ip))) {

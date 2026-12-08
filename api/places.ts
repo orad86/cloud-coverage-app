@@ -2,7 +2,7 @@ import { json } from '../lib/http.ts';
 import { searchPlaces } from '../lib/open-meteo.ts';
 
 const CACHE = 'public, s-maxage=86400, stale-while-revalidate=604800';
-const HEBREW = /[֐-׿]/;
+const HEBREW = /[\u0590-\u05FF]/;
 
 export async function GET(request: Request): Promise<Response> {
   const params = new URL(request.url).searchParams;
@@ -18,7 +18,8 @@ export async function GET(request: Request): Promise<Response> {
       .slice(0, 8)
       .map((r) => ({ id: r.id, name: r.name, region: r.admin1 ?? '', lat: r.latitude, lon: r.longitude }));
     return json(places, 200, CACHE);
-  } catch {
+  } catch (err) {
+    console.error(JSON.stringify({ event: 'places.upstream_failed', error: String(err) }));
     return json({ error: 'Place search is unavailable right now' }, 502);
   }
 }

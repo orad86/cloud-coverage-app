@@ -77,7 +77,7 @@ function renderResults(scroll: boolean) {
   const now = new Date();
   renderedHour = localHour(now, forecast.timezone);
   $('result-place').textContent = placeName;
-  $('result-meta').textContent = `${forecast.timezone.replace('_', ' ')} · ${throughText(forecast)}`;
+  $('result-meta').textContent = `${forecast.timezone.replaceAll('_', ' ')} · ${throughText(forecast)}`;
   renderTable(tableHost, forecast, now);
   watchNow();
   if (scroll) requestAnimationFrame(() => scrollToNow(tableHost));

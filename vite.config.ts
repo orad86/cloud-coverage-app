@@ -28,35 +28,40 @@ function localApi(): Plugin {
         const name = routes[url.pathname];
         if (!name) return next();
 
-        const method = req.method ?? 'GET';
-        const headers = new Headers();
-        for (const [key, value] of Object.entries(req.headers)) {
-          if (typeof value === 'string') headers.set(key, value);
-          else if (Array.isArray(value)) value.forEach((v) => headers.append(key, v));
-        }
-        const body = method === 'GET' || method === 'HEAD' ? undefined : await readBody(req);
-        const request = new Request(url, { method, headers, body });
+        try {
+          const method = req.method ?? 'GET';
+          const headers = new Headers();
+          for (const [key, value] of Object.entries(req.headers)) {
+            if (typeof value === 'string') headers.set(key, value);
+            else if (Array.isArray(value)) value.forEach((v) => headers.append(key, v));
+          }
+          const body = method === 'GET' || method === 'HEAD' ? undefined : await readBody(req);
+          const request = new Request(url, { method, headers, body });
 
-        // Stand-in for the Vercel Routing Middleware (middleware.ts), which only matches /api/clouds.
-        if (url.pathname === '/api/clouds') {
-          const middleware = await server.ssrLoadModule(fileURLToPath(new URL('./middleware.ts', import.meta.url)));
-          if (method === 'GET' && middleware.recordingEnabled()) await middleware.countForecast(request);
-        }
+          // Stand-in for the Vercel Routing Middleware (middleware.ts), which only matches /api/clouds.
+          if (url.pathname === '/api/clouds') {
+            const middleware = await server.ssrLoadModule(fileURLToPath(new URL('./middleware.ts', import.meta.url)));
+            if (method === 'GET' && middleware.recordingEnabled()) await middleware.countForecast(request);
+          }
 
-        const mod = await server.ssrLoadModule(fileURLToPath(new URL(`./api/${name}.ts`, import.meta.url)));
-        const handler = mod[method];
-        if (typeof handler !== 'function') {
-          res.statusCode = 405;
-          return res.end();
+          const mod = await server.ssrLoadModule(fileURLToPath(new URL(`./api/${name}.ts`, import.meta.url)));
+          const handler = mod[method];
+          if (typeof handler !== 'function') {
+            res.statusCode = 405;
+            return res.end();
+          }
+          const response: Response = await handler(request);
+          res.statusCode = response.status;
+          response.headers.forEach((value, key) => {
+            if (key !== 'set-cookie') res.setHeader(key, value);
+          });
+          const cookies = response.headers.getSetCookie();
+          if (cookies.length) res.setHeader('set-cookie', cookies);
+          res.end(Buffer.from(await response.arrayBuffer()));
+        } catch (err) {
+          // Without this a throwing handler leaves the request hanging; Vite answers 500 instead.
+          next(err);
         }
-        const response: Response = await handler(request);
-        res.statusCode = response.status;
-        response.headers.forEach((value, key) => {
-          if (key !== 'set-cookie') res.setHeader(key, value);
-        });
-        const cookies = response.headers.getSetCookie();
-        if (cookies.length) res.setHeader('set-cookie', cookies);
-        res.end(Buffer.from(await response.arrayBuffer()));
       });
     },
   };
@@ -64,7 +69,8 @@ function localApi(): Plugin {
 
 export default defineConfig(({ mode }) => {
   // Vercel injects env vars into functions; in dev, hand .env / .env.local to the handlers too.
-  Object.assign(process.env, { ...loadEnv(mode, process.cwd(), ''), ...process.env });
+  // Never in tests: a developer's local keys would change what the handlers do.
+  if (mode !== 'test') Object.assign(process.env, { ...loadEnv(mode, process.cwd(), ''), ...process.env });
   return {
     root: 'web',
     build: { outDir: '../dist', emptyOutDir: true, target: 'es2022' },

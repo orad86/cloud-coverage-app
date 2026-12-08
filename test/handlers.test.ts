@@ -12,6 +12,7 @@ function upstream(body: unknown, status = 200) {
 const requestedUrl = (fetchMock: ReturnType<typeof upstream>) => fetchMock.mock.calls[0][0];
 
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
 });
@@ -67,11 +68,16 @@ describe('GET /api/clouds', () => {
     expect(url.searchParams.get('apikey')).toBe('secret');
   });
 
-  it('answers 502 when Open-Meteo fails', async () => {
+  it('answers 502 when Open-Meteo fails, and logs why', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     upstream({ error: true }, 500);
     const response = await call('lat=32&lon=34');
     expect(response.status).toBe(502);
     expect(response.headers.get('cache-control')).toBe('no-store');
+    expect(JSON.parse(log.mock.calls[0][0] as string)).toMatchObject({
+      event: 'clouds.upstream_failed',
+      error: expect.stringContaining('500'),
+    });
   });
 
   it('answers 502 when Open-Meteo is unreachable', async () => {
@@ -130,8 +136,10 @@ describe('GET /api/places', () => {
     expect(await (await call('q=zzzz')).json()).toEqual([]);
   });
 
-  it('answers 502 when the geocoder fails', async () => {
+  it('answers 502 when the geocoder fails, and logs why', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     upstream({}, 503);
     expect((await call('q=tel')).status).toBe(502);
+    expect(JSON.parse(log.mock.calls[0][0] as string)).toMatchObject({ event: 'places.upstream_failed' });
   });
 });

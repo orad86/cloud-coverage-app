@@ -28,12 +28,15 @@ export function formatCoordinates({ lat, lon }: Coordinates): string {
   return `${Math.abs(lat).toFixed(2)}° ${ns}, ${Math.abs(lon).toFixed(2)}° ${ew}`;
 }
 
-/** Names a position with BigDataCloud's client-side endpoint; falls back to coordinates. */
+/**
+ * Names a position with BigDataCloud's client-side endpoint; falls back to coordinates.
+ * Only the ~1 km grid point leaves the browser, the same precision /api/clouds receives.
+ */
 export async function nameOf(position: Coordinates, lang: Lang): Promise<string> {
   const url = new URL('https://api.bigdatacloud.net/data/reverse-geocode-client');
   url.search = new URLSearchParams({
-    latitude: String(position.lat),
-    longitude: String(position.lon),
+    latitude: position.lat.toFixed(2),
+    longitude: position.lon.toFixed(2),
     localityLanguage: lang,
   }).toString();
   try {

@@ -90,6 +90,16 @@ describe('login', () => {
     expect((await login(loginRequest(username, password, '198.51.100.1'))).status).toBe(303);
   });
 
+  it('ignores a rotated x-forwarded-for when counting attempts', async () => {
+    const spoofed = (i: number) => {
+      const request = loginRequest(username, 'wrong');
+      request.headers.set('x-forwarded-for', `192.0.2.${i}`);
+      return request;
+    };
+    for (let i = 0; i < 5; i++) await login(spoofed(i));
+    expect((await login(spoofed(99))).status).toBe(429);
+  });
+
   it('refuses logins when Redis is missing', async () => {
     redis = null;
     expect((await login(loginRequest(username, password))).status).toBe(429);

@@ -3,6 +3,7 @@ import { wallClock } from './time.ts';
 
 // Server-built HTML for /admin. No client JS: charts are CSS boxes with native `title` tooltips,
 // and every chart has a table or list fallback. English only; logical properties throughout.
+// The colour tokens in STYLE copy web/src/styles.css, which is the source of truth: change both.
 
 export const RANGES = [7, 30, 90] as const;
 export type Range = (typeof RANGES)[number];

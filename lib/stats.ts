@@ -31,6 +31,8 @@ export function normalizeCity(city: string | null | undefined): string {
   } catch {
     // Not encoded (or malformed): use as is.
   }
+  // Stripping control characters is the point of this regex.
+  // eslint-disable-next-line no-control-regex
   name = name.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 60);
   return name || 'Unknown';
 }

@@ -31,7 +31,8 @@ model covers. Other models were left out because they run short (ARPEGE about 5 
   screen readers read the value too.
 
 Place search uses the Open-Meteo geocoding API, limited to Israel. "Current location" is
-named with BigDataCloud's client-side reverse geocoding, falling back to coordinates.
+named with BigDataCloud's client-side reverse geocoding, falling back to coordinates. Only
+coordinates rounded to two decimals (about 1 km) are sent to it.
 
 The free Open-Meteo API is for non-commercial use. Set `OPEN_METEO_API_KEY` to use their
 commercial hosts instead.
@@ -41,6 +42,7 @@ commercial hosts instead.
 ```sh
 npm install
 npm run dev        # http://localhost:5173, API handlers included
+npm run lint
 npm test
 npm run typecheck
 npm run build

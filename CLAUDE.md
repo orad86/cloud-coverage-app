@@ -17,7 +17,9 @@ Single-page cloud cover forecast. Vite + vanilla TypeScript frontend, Vercel fun
 
 ## Commands
 
-`npm run dev`, `npm test`, `npm run typecheck`, `npm run build`.
+`npm run dev`, `npm run lint`, `npm test`, `npm run typecheck`, `npm run build`.
+
+TypeScript is pinned to `~6.0` because `typescript-eslint` doesn't support 7 yet (#26).
 
 ## Rules that are easy to break
 
@@ -33,4 +35,6 @@ Single-page cloud cover forecast. Vite + vanilla TypeScript frontend, Vercel fun
   `/admin*` paths), or dev won't serve it.
 - Admin routes answer 404 unless `ADMIN_USERNAME`, `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`
   (32+ chars) are all set. Escape every dynamic string in `admin-page.ts` with `escapeHtml`.
+- `vercel.json` sets a strict CSP. A new third-party host the browser talks to needs a `connect-src`
+  entry there; the page may not use inline scripts or styles (`/admin` may use inline styles only).
 - Bump the patch version in `package.json` with every change.

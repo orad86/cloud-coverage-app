@@ -6,6 +6,13 @@ All notable changes to this project will be documented here. Format follows
 
 ## [Unreleased]
 
+## [0.1.13] - 2026-12-08
+
+### Changed
+
+- **Dependencies.** `vite` 8.4.1, `vitest` 5.1.2, `@vercel/functions` 3.12.1 and `@types/node`
+  26.6.11 (#32). CI uses `actions/checkout` and `actions/setup-node` v7 (#30, #31). Refs #33.
+
 ## [0.1.12] - 2026-12-08
 
 First public release.
@@ -72,5 +79,6 @@ values together, a fixed seven-day table, English and Hebrew with light and dark
 and current location, a touch-screen fix for picking a place, and the optional `/admin` usage
 dashboard.
 
-[Unreleased]: https://github.com/orad86/cloud-coverage-app/compare/v0.1.12...HEAD
+[Unreleased]: https://github.com/orad86/cloud-coverage-app/compare/v0.1.13...HEAD
+[0.1.13]: https://github.com/orad86/cloud-coverage-app/compare/v0.1.12...v0.1.13
 [0.1.12]: https://github.com/orad86/cloud-coverage-app/releases/tag/v0.1.12

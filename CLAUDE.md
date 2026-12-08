@@ -27,7 +27,10 @@ TypeScript is pinned to `~6.0` because `typescript-eslint` doesn't support 7 yet
   any of the 24 cover series (6 models × 4 layers) is null.
 - "Now" is computed with `Intl` in the forecast's IANA timezone, never the viewer's, and day labels
   are formatted from wall-clock strings pinned to UTC.
-- Imports use `.ts` extensions. Use CSS logical properties so Hebrew (RTL) mirrors correctly.
+- Imports use `.ts` extensions. Vercel compiles functions with the project's TypeScript, so
+  `rewriteRelativeImportExtensions` in `tsconfig.json` must stay: without it the output keeps
+  `.ts` specifiers and every function and the middleware crash at startup.
+- Use CSS logical properties so Hebrew (RTL) mirrors correctly.
 - Usage is counted only in `middleware.ts`, never in a handler: handlers miss CDN cache hits.
   Never store IPs, user agents or any identifier; the dashboard's day and hour are fixed to
   `Asia/Jerusalem` (`STATS_TZ`).

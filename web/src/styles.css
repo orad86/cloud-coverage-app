@@ -434,7 +434,10 @@ h2 {
 .jump {
   position: fixed;
   inset-block-end: max(20px, env(safe-area-inset-bottom));
-  inset-inline-start: 50%;
+  /* Centred in either direction: inset-inline-start: 50% plus translate drifts off-screen in RTL. */
+  inset-inline: 0;
+  inline-size: fit-content;
+  margin-inline: auto;
   z-index: 15;
   min-block-size: 44px;
   padding-inline: 18px;
@@ -446,7 +449,6 @@ h2 {
   border: 0;
   border-radius: 999px;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
-  translate: -50% 0;
   cursor: pointer;
 }
 

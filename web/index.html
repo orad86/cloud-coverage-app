@@ -4,8 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Hourly low, mid and high cloud cover from six weather models." />
-    <title>Cloud cover</title>
+    <meta name="description" content="Hourly low, mid, high and total cloud cover for places in Israel, from six weather models." />
+    <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101316" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cloud Coverage" />
+    <meta property="og:description" content="Hourly low, mid, high and total cloud cover for places in Israel, from six weather models." />
+    <meta property="og:image" content="https://cloud-coverage-app.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Cloud Coverage</title>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
@@ -15,7 +23,7 @@
       <div class="brand">
         <span id="mark" class="mark"></span>
         <div>
-          <h1 data-i18n="title">Cloud cover</h1>
+          <h1 data-i18n="title">Cloud Coverage</h1>
           <p class="subtitle" data-i18n="subtitle">Hourly cloud cover for the next 7 days, from six forecast models.</p>
         </div>
       </div>

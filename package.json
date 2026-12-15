@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@upstash/redis": "^1.41.1",
-    "@vercel/functions": "^3.12.1"
+    "@vercel/functions": "^4.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
